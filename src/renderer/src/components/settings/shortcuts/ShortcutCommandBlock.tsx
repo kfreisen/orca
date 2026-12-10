@@ -132,7 +132,9 @@ export function ShortcutCommandBlock({
     [item.id, onRemoveBindingAt]
   )
 
-  const doubleTapHint = platform === 'darwin' ? '⇧⇧' : '⇧ ⇧'
+  const doubleTapHint = formatKeybinding('DoubleTap+Shift', platform).join(
+    platform === 'darwin' ? '' : ' '
+  )
   const recordingMessage = t(
     'auto.components.settings.ShortcutCommandBlock.eb72c52c28',
     'Press a shortcut, or double-tap a modifier (e.g. {{value0}}). Esc cancels.',

@@ -21032,6 +21032,8 @@
         "rejectPlan": "プランを却下",
         "planApprovalMessage": "承認します。提案したプランを実装してください。",
         "planRejectionMessage": "このプランを却下します。実装せず、フィードバックを待ってください。",
+        "switchingPlanMode": "モードを切り替えています…",
+        "sendingPlanDecision": "決定を送信しています…",
         "planDecisionFailed": "プランへの回答を送信できませんでした。もう一度お試しください。",
         "historyRepaired": "このチャットの履歴の一部を読み込めませんでした。",
         "historyItemTooLarge": "チャットのこの部分は大きすぎるため表示できません。",

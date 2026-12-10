@@ -21634,6 +21634,8 @@
         "rejectPlan": "Planı reddet",
         "planApprovalMessage": "Onaylıyorum. Önerilen planı uygula.",
         "planRejectionMessage": "Bu planı reddediyorum. Uygulama. Geri bildirimimi bekle.",
+        "switchingPlanMode": "Mod değiştiriliyor…",
+        "sendingPlanDecision": "Karar gönderiliyor…",
         "planDecisionFailed": "Planla ilgili karar gönderilemedi. Tekrar deneyin.",
         "historyRepaired": "Bu sohbetin geçmişinin bir bölümü yüklenemedi.",
         "historyItemTooLarge": "Sohbetin bu bölümü gösterilemeyecek kadar büyüktü.",

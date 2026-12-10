@@ -21904,6 +21904,8 @@
         "rejectPlan": "Rejeter le plan",
         "planApprovalMessage": "Plan approuvé. Mets en œuvre le plan proposé.",
         "planRejectionMessage": "Je rejette ce plan. Ne le mets pas en œuvre. Attends mes commentaires.",
+        "switchingPlanMode": "Changement de mode…",
+        "sendingPlanDecision": "Envoi de la décision…",
         "planDecisionFailed": "La décision concernant le plan n’a pas été envoyée. Réessayez.",
         "historyRepaired": "Une partie de l'historique de ce chat n'a pas pu être chargée.",
         "historyItemTooLarge": "Cette partie du chat était trop volumineuse pour être affichée.",

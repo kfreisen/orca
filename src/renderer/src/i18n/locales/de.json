@@ -21624,6 +21624,8 @@
         "rejectPlan": "Plan ablehnen",
         "planApprovalMessage": "Genehmigt. Setze den vorgeschlagenen Plan um.",
         "planRejectionMessage": "Ich lehne diesen Plan ab. Setze ihn nicht um. Warte auf meine Rückmeldung.",
+        "switchingPlanMode": "Modus wird gewechselt…",
+        "sendingPlanDecision": "Entscheidung wird gesendet…",
         "planDecisionFailed": "Die Entscheidung zum Plan wurde nicht gesendet. Versuche es erneut.",
         "historyRepaired": "Ein Teil des Chatverlaufs konnte nicht geladen werden.",
         "historyItemTooLarge": "Dieser Teil des Chats war zu groß für die Anzeige.",

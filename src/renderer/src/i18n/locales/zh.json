@@ -20952,6 +20952,8 @@
         "rejectPlan": "拒绝计划",
         "planApprovalMessage": "已批准。请实施所提议的计划。",
         "planRejectionMessage": "我拒绝这个计划。请不要实施，等待我的反馈。",
+        "switchingPlanMode": "正在切换模式…",
+        "sendingPlanDecision": "正在发送决定…",
         "planDecisionFailed": "未能发送对计划的决定。请重试。",
         "historyRepaired": "此聊天的部分历史记录无法加载",
         "historyItemTooLarge": "聊天的这一部分过大，无法显示",

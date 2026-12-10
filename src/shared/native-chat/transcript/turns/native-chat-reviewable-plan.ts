@@ -10,10 +10,25 @@ export function nativeChatReviewablePlan(
   submissions: readonly AgentJournalCardSubmission[],
   latestTurn?: AgentSessionLatestTurn | null
 ): string | null {
-  const latest = latestNativeChatTurnSinceRequest(items, submissions, undefined, undefined, {
-    latestTurn,
-    countCommandTurns: true
-  })
+  const proposals = new Map<string, string>()
+  const latest = latestNativeChatTurnSinceRequest(
+    items,
+    submissions,
+    undefined,
+    (item) => {
+      if (
+        item.body.kind === 'status' &&
+        item.body.presentation === 'plan-document' &&
+        item.turnScope?.kind === 'turn' &&
+        isRootAgentJournalItem(item) &&
+        !proposals.has(item.turnScope.turnItemId) &&
+        item.body.text.trim().length > 0
+      ) {
+        proposals.set(item.turnScope.turnItemId, item.itemId)
+      }
+    },
+    { latestTurn, countCommandTurns: true }
+  )
   if (
     !latest ||
     latest.verdict !== 'success' ||
@@ -21,15 +36,5 @@ export function nativeChatReviewablePlan(
   ) {
     return null
   }
-  return (
-    items.findLast(
-      (item) =>
-        item.turnScope?.kind === 'turn' &&
-        item.turnScope.turnItemId === latest.turnItem.itemId &&
-        isRootAgentJournalItem(item) &&
-        item.body.kind === 'status' &&
-        item.body.presentation === 'plan-document' &&
-        item.body.text.trim().length > 0
-    )?.itemId ?? null
-  )
+  return proposals.get(latest.turnItem.itemId) ?? null
 }

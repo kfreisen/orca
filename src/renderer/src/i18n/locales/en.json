@@ -22600,6 +22600,8 @@
         "rejectPlan": "Reject plan",
         "planApprovalMessage": "Approved. Implement the proposed plan.",
         "planRejectionMessage": "I reject this plan. Do not implement it. Wait for my feedback.",
+        "switchingPlanMode": "Switching modes…",
+        "sendingPlanDecision": "Sending decision…",
         "planDecisionFailed": "The plan decision was not sent. Try again.",
         "historyRepaired": "Part of this chat's history couldn't be loaded.",
         "historyItemTooLarge": "This part of the chat was too large to show.",

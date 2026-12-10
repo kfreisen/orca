@@ -21334,6 +21334,8 @@
         "rejectPlan": "拒絕計畫",
         "planApprovalMessage": "已核准。請執行所提議的計畫。",
         "planRejectionMessage": "我拒絕這個計畫。請勿執行，等待我的意見。",
+        "switchingPlanMode": "正在切換模式…",
+        "sendingPlanDecision": "正在傳送決定…",
         "planDecisionFailed": "未能送出對計畫的決定。請再試一次。",
         "historyRepaired": "此聊天的部分歷史記錄無法載入。",
         "historyItemTooLarge": "聊天的這一部分過大，無法顯示。",

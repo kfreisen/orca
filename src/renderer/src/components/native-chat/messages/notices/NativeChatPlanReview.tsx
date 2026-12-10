@@ -1,12 +1,20 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import {
+  NativeChatPlanReviewControls,
+  type PlanDecisionStage
+} from './NativeChatPlanReviewControls'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatStructuredComposerTransport } from '../../composer/submit/native-chat-structured-composer-transport'
 import { completeNativeChatStructuredUserAction } from '../../composer/submit/native-chat-structured-user-action'
 import { useNativeChatTranscriptInteractive } from '../../conversation/projection/NativeChatContextClearFade'
 
 type Decision = 'approve' | 'reject'
-type PlanReview = { id: string; busy: boolean; decide: (decision: Decision) => void }
+type PlanReview = {
+  id: string
+  disabled: boolean
+  stage: PlanDecisionStage | null
+  decide: (decision: Decision) => void
+}
 export const NativeChatPlanReviewContext = createContext<PlanReview | null>(null)
 
 export function useNativeChatPlanReview(
@@ -16,7 +24,7 @@ export function useNativeChatPlanReview(
   focusComposer: () => void
 ): PlanReview | null {
   const t = useTranslate()
-  const [busy, setBusy] = useState<string | null>(null)
+  const [pending, setPending] = useState<{ id: string; stage: PlanDecisionStage } | null>(null)
   const lock = useRef<symbol | null>(null)
   const live = useRef({ id, transport })
   useLayoutEffect(() => {
@@ -24,7 +32,7 @@ export function useNativeChatPlanReview(
   })
   useLayoutEffect(() => {
     lock.current = null
-    setBusy(null)
+    setPending(null)
   }, [id, transport.sessionId])
 
   const mode = transport.optionSnapshot.find((entry) => entry.id === 'interactionMode')
@@ -38,13 +46,14 @@ export function useNativeChatPlanReview(
     }
     const token = Symbol()
     lock.current = token
-    setBusy(id)
+    const next = decision === 'approve' ? 'default' : 'plan'
+    setPending({ id, stage: currentMode === next ? 'sending' : 'switching' })
     const isCurrent = transport.capturePresentation()
     const current = () => lock.current === token && isCurrent() && live.current.id === id
     const release = () => {
       if (lock.current === token) {
         lock.current = null
-        setBusy(null)
+        setPending(null)
       }
     }
     const failed = () => {
@@ -58,7 +67,6 @@ export function useNativeChatPlanReview(
       }
       release()
     }
-    const next = decision === 'approve' ? 'default' : 'plan'
     try {
       if (currentMode !== next && !(await setMode('interactionMode', next, true))) {
         failed()
@@ -67,6 +75,9 @@ export function useNativeChatPlanReview(
       if (!current()) {
         release()
         return
+      }
+      if (currentMode !== next) {
+        setPending({ id, stage: 'sending' })
       }
       const sender = live.current.transport
       const reveal = sender.captureAdmittedReveal?.()
@@ -102,35 +113,19 @@ export function useNativeChatPlanReview(
       failed()
     }
   }
-  return { id, busy: busy === id || !mode.settable, decide: (decision) => void decide(decision) }
+  const stage = pending?.id === id ? pending.stage : null
+  return {
+    id,
+    disabled: stage !== null || !mode.settable,
+    stage,
+    decide: (decision) => void decide(decision)
+  }
 }
 
 export function NativeChatPlanReviewButtons({ messageId }: { messageId?: string }) {
   const review = useContext(NativeChatPlanReviewContext)
   const interactive = useNativeChatTranscriptInteractive()
-  const t = useTranslate()
-  if (!review || review.id !== messageId || !interactive) {
-    return null
-  }
-  return (
-    <div className="flex flex-wrap gap-2 px-4">
-      <Button
-        type="button"
-        size="sm"
-        disabled={review.busy}
-        onClick={() => review.decide('approve')}
-      >
-        {t('components.native-chat.notices.approvePlan', 'Approve and implement')}
-      </Button>
-      <Button
-        type="button"
-        size="sm"
-        variant="outline"
-        disabled={review.busy}
-        onClick={() => review.decide('reject')}
-      >
-        {t('components.native-chat.notices.rejectPlan', 'Reject plan')}
-      </Button>
-    </div>
-  )
+  return review && review.id === messageId && interactive ? (
+    <NativeChatPlanReviewControls {...review} />
+  ) : null
 }

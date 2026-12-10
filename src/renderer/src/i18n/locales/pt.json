@@ -22472,6 +22472,8 @@
         "rejectPlan": "Rejeitar plano",
         "planApprovalMessage": "Aprovado. Implemente o plano proposto.",
         "planRejectionMessage": "Rejeito este plano. Não o implemente. Aguarde meus comentários.",
+        "switchingPlanMode": "Alterando o modo…",
+        "sendingPlanDecision": "Enviando a decisão…",
         "planDecisionFailed": "Não foi possível enviar a decisão sobre o plano. Tente novamente.",
         "historyRepaired": "Não foi possível carregar parte do histórico deste chat.",
         "historyItemTooLarge": "Esta parte do chat era grande demais para ser exibida.",
