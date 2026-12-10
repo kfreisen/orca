@@ -27020,6 +27020,7 @@
       "terminalEqualizePaneSizes": "Bölme boyutlarını eşitle",
       "terminalExpandPane": "Bölmeyi genişlet / daralt",
       "chatFind": "Sohbette bul",
+      "chatTogglePlanMode": "Plan modunu aç/kapat",
       "terminalToggleNativeChat": "Sohbet arayüzü ile terminal arasında geçiş yap",
       "terminalClosePane": "Etkin bölmeyi kapat",
       "terminalCopySessionId": "Oturum Kimliğini Kopyala",

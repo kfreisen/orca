@@ -29,7 +29,9 @@ export function normalizeKeybindingWithOptions(
   const isShiftInsert = parsed.shift && parsed.key === 'Insert'
   const isBareAllowed = options.allowBareKeybindings === true && isSafeBareKey(parsed)
   const isShiftOnlyAllowed =
-    options.allowShiftOnlyKeybindings === true &&
+    (options.allowShiftOnlyKeybindings === true ||
+      (Array.isArray(options.allowShiftOnlyKeybindings) &&
+        options.allowShiftOnlyKeybindings.includes(parsed.key))) &&
     parsed.shift &&
     !parsed.mod &&
     !parsed.meta &&
@@ -126,7 +128,7 @@ export function normalizeOptionsForAction(
   const definition = DEFINITIONS_BY_ID.get(actionId)
   return {
     allowBareKeybindings: definition?.allowBareKeybindings === true,
-    allowShiftOnlyKeybindings: definition?.allowShiftOnlyKeybindings === true
+    allowShiftOnlyKeybindings: definition?.allowShiftOnlyKeybindings ?? false
   }
 }
 

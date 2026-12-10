@@ -28528,6 +28528,7 @@
   "keybindings": {
     "title": {
       "chatFind": "Найти в чате",
+      "chatTogglePlanMode": "Переключить режим планирования",
       "editorFind": "Найти в редакторе",
       "editorReplace": "Заменить в редакторе",
       "editorToggleChangesView": "Включить или выключить просмотр изменений",

@@ -1,3 +1,5 @@
+import { handlePlanModeShortcut } from './native-chat-plan-mode-shortcut'
+import type { NativeChatStructuredComposerTransport } from '../submit/native-chat-structured-composer-transport'
 import { cancelNativeChatReplyFrom } from '../reply/native-chat-reply-target'
 import {
   useCallback,
@@ -23,6 +25,7 @@ import {
 } from '../../drafts/native-chat-sent-prompt-history'
 
 export type UseNativeChatComposerKeyDownArgs = {
+  planModeTransport?: NativeChatStructuredComposerTransport | undefined
   inputRef?: RefObject<NativeChatComposerInput | null>
   autocomplete: ComposerAutocomplete
   mentionFiles: NativeChatMentionFiles
@@ -52,6 +55,7 @@ export type UseNativeChatComposerKeyDownArgs = {
 
 export function useNativeChatComposerKeyDown({
   inputRef,
+  planModeTransport,
   autocomplete,
   mentionFiles,
   completeMention,
@@ -155,6 +159,13 @@ export function useNativeChatComposerKeyDown({
         event.preventDefault()
         return
       }
+      if (
+        autocomplete.mode === 'none' &&
+        planModeTransport &&
+        handlePlanModeShortcut(event, planModeTransport)
+      ) {
+        return
+      }
       const modified = event.key === 'Enter' && (isMacPlatform() ? event.metaKey : event.ctrlKey)
       // Why before Shift+Enter: that adds a newline, and this chord leaves the draft alone.
       if (modified && event.shiftKey) {
@@ -219,6 +230,7 @@ export function useNativeChatComposerKeyDown({
       draft,
       hasAttachments,
       inputRef,
+      planModeTransport,
       interrupt,
       isComposing,
       mentionFiles,
