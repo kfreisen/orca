@@ -101,8 +101,8 @@ it.each(['compact', 'full'] as const)(
     fireEvent.contextMenu(title!)
     const headerMenu = within(await screen.findByRole('menu'))
     const deleteItem = headerMenu.getByRole('menuitem', { name: /^Delete/ })
-    expect(deleteItem.querySelector('[data-slot="dropdown-menu-shortcut"]')?.textContent).toMatch(
-      /^(⌘⇧⌫|Ctrl\+⇧\+Backspace)$/
+    expect(deleteItem.querySelector('[data-slot="dropdown-menu-shortcut"]')?.textContent).toBe(
+      navigator.userAgent.includes('Mac') ? '⌘⇧⌫' : 'Ctrl+Shift+Backspace'
     )
     expect(headerMenu.getAllByRole('separator')).toHaveLength(rowSeparators + 1)
   }

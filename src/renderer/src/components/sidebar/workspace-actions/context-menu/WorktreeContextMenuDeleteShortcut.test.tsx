@@ -258,8 +258,8 @@ describe('WorktreeContextMenu delete shortcut', () => {
     fireEvent.contextMenu(screen.getByText('Main Checkout'))
     const menu = await screen.findByRole('menu')
     const deleteItem = screen.getByRole('menuitem', { name: /^Delete 1 Workspace/ })
-    expect(deleteItem.querySelector('[data-slot="dropdown-menu-shortcut"]')?.textContent).toMatch(
-      /^(⌘⇧⌫|Ctrl\+⇧\+Backspace)$/
+    expect(deleteItem.querySelector('[data-slot="dropdown-menu-shortcut"]')?.textContent).toBe(
+      isMac ? '⌘⇧⌫' : 'Ctrl+Shift+Backspace'
     )
 
     fireEvent.keyDown(menu, deleteChord)
