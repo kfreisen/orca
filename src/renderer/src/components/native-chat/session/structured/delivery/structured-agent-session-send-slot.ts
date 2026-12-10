@@ -75,6 +75,8 @@ export type StructuredAgentSessionSendRequest = Pick<
   | 'replyCustody'
   | 'targetSelection'
 > & {
+  /** Pin the chosen mode to a plan decision even if the last options read predates its write. */
+  planDecisionMode?: 'default' | 'plan'
   onSettled?: (outcome: StructuredAgentSessionSendOutcome) => void
   /** Do the other thing than the follow-up setting: Cmd/Ctrl+Enter, or the phone's hold menu. */
   alternate?: true

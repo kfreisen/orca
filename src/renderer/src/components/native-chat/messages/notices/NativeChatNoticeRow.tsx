@@ -1,4 +1,5 @@
 import { useContext } from 'react'
+import { NativeChatPlanReviewButtons } from './NativeChatPlanReview'
 import { NativeChatGoalCheckNotice } from './NativeChatGoalCheckNotice'
 import { NativeChatInSubagentSheet } from '../../subagents/native-chat-subagent-sheet-context'
 import { BotTidyUpLine } from '@/components/bots/BotTidyUpLine'
@@ -195,6 +196,7 @@ export function NativeChatNoticeRow({
             linkifyFilePaths
           />
         </CardContent>
+        {inSubagentSheet ? null : <NativeChatPlanReviewButtons messageId={messageId} />}
       </Card>
     )
   }

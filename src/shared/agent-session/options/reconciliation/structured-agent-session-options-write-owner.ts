@@ -140,7 +140,11 @@ export function createStructuredAgentSessionOptionsWriteOwner(read: () => WriteC
       }
       context.flush(() => issuedAttachment === attachment && context.isCurrentContext(), true)
     },
-    async setOption(id: string, value: SessionOptionValue): Promise<boolean> {
+    async setOption(
+      id: string,
+      value: SessionOptionValue,
+      requireAccepted = false
+    ): Promise<boolean> {
       const context = read()
       const { controller, view } = context
       const encoded = encodeStructuredAgentSessionOptionValue(id, value)
@@ -169,6 +173,10 @@ export function createStructuredAgentSessionOptionsWriteOwner(read: () => WriteC
         if (context.revalidateOn === 'settled' || (outcome.kind === 'refused' && isCurrent())) {
           context.revalidate()
         }
+      }
+      // A dependent send must never proceed on a staged or ambiguous option write.
+      if (requireAccepted && (context.hold || context.queues)) {
+        return false
       }
       if (context.hold) {
         const held = context.hold(id, encoded, view)
@@ -204,7 +212,9 @@ export function createStructuredAgentSessionOptionsWriteOwner(read: () => WriteC
       }
       const outcome = await operation.result
       settled(outcome, presents?.() ?? true)
-      return outcome.kind !== 'refused'
+      return requireAccepted
+        ? outcome.kind === 'accepted' && outcome.options[id] === encoded
+        : outcome.kind !== 'refused'
     }
   }
 }

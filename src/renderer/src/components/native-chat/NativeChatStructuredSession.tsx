@@ -3,7 +3,6 @@ import { useBotLinkPrompt } from '@/lib/agent-session/open/bot-link-item-target'
 import { NativeChatPairedServerAskStack } from './paired-server-asks/NativeChatPairedServerAskStack'
 import { NativeChatUsageLimitActionsProvider } from './usage/NativeChatUsageLimitActions'
 import { NativeChatStructuredDockFooter } from './pane/dock/NativeChatStructuredDockFooter'
-import { NativeChatOrcaStopContext } from './messages/notices/native-chat-orca-stop-context'
 import { useNativeChatHandOff } from './pane/actions/use-native-chat-hand-off'
 import { useNativeChatStructuredPaneNotices } from '@/components/native-chat/messages/notices/use-native-chat-structured-pane-notices'
 import { useNativeChatSessionSwapState } from './pane/ownership/use-native-chat-session-swap-state'
@@ -41,7 +40,7 @@ import { NativeChatAntigravityAuthProvider } from './antigravity-auth/native-cha
 import { useNativeChatInstallSlot } from './host-access/NativeChatInstallSlot'
 import { useNativeChatComposerError } from './composer/controls/use-native-chat-composer-notice'
 import { useNativeChatProvisionalLaunch } from './host-access/use-native-chat-provisional-launch'
-import { NativeChatRowActionsProvider } from './messages/actions/NativeChatRowActionsProvider'
+import { NativeChatStructuredTranscriptActions } from './messages/actions/NativeChatStructuredTranscriptActions'
 import { NativeChatQueuedMessageList } from './queue/NativeChatQueuedMessageList'
 import { cancelStructuredPrompt } from './session/structured/writes/native-chat-structured-stop-controls'
 import { useNativeChatBotHome } from './NativeChatBotHomeScope'
@@ -63,15 +62,10 @@ import { useBotForWorkspace } from '@/components/bots/bot-workspace'
 import { useNativeChatHostSendGate } from '@/components/native-chat/host-access/use-native-chat-host-send-gate'
 import { useStructuredAgentSessionStartFailureFacts } from '@/components/native-chat/messages/notices/use-structured-agent-session-start-failure-facts'
 import { pendingPromptsAllUnanswerableHere } from '../../../../shared/agent-session/requests/prompts/agent-session-approval-subject'
-import { NativeChatHostSetupContext } from '@/components/native-chat/host-access/native-chat-host-setup'
 import {
   NativeChatWorkerChipHost,
   NativeChatWorkerChipSlot
 } from './tools/tasks/dock/worker-chip-slot'
-import {
-  NativeChatWorkerApprovalTimeline,
-  nativeChatWorkerApprovalParty
-} from './worker-approvals/NativeChatWorkerApprovals'
 
 export function NativeChatStructuredSession(props: Omit<NativeChatStructuredViewProps, 'mode'>) {
   const { ownerWorktreeId, turnBot, bot: chatBot } = useBotChatOwner(props)
@@ -281,50 +275,43 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
                       pane={{ slot: install.slot, agent: activeAgent, home }}
                     />
                   ) : (
-                    <NativeChatRowActionsProvider
+                    <NativeChatStructuredTranscriptActions
                       pane={activeProps}
                       chat={submits.rows}
-                      forks={forks}
+                      stop={continuation.view}
+                      waiting={prompt !== null || submits.queuedMessages.cards.length > 0}
+                      {...{ forks, setup, controller, transport, focusComposer }}
                     >
-                      <NativeChatOrcaStopContext.Provider value={continuation.view}>
-                        <NativeChatHostSetupContext.Provider value={setup}>
-                          <NativeChatWorkerApprovalTimeline
-                            party={nativeChatWorkerApprovalParty(activeProps)}
-                            target={props.target}
-                          >
-                            {(timedRows) => (
-                              <NativeChatSubagentTranscripts
-                                find={surface.find}
-                                // A rewind or a /clear replaces the conversation; switching chats reuses the list.
-                                key={transcriptResetCount}
-                                paneKey={paneKey}
-                                ref={submits.messageListRef}
-                                session={session}
-                                journalItems={controller.journalItems}
-                                journalSubmissions={controller.submissions}
-                                journalLatestTurn={controller.latestTurn}
-                                journalHostWork={controller.hostWork}
-                                subagentRoster={controller.subagentRoster}
-                                railOutline={controller.railOutline}
-                                isVisible={props.isVisible}
-                                isWorking={controller.isWorking}
-                                expandSignal={false}
-                                workingStartedAt={controller.workingStartedAt}
-                                settledTurns={controller.settledTurns}
-                                awaitingInput={prompt === null ? null : 'shown'}
-                                turnActivity={controller.turnActivity}
-                                stopping={bot.stopControls.stopping}
-                                structuredAttachments
-                                runtimeContext={imageRuntimeContext}
-                                deliveryNotices={deliveryNotices}
-                                {...{ turnBot, botHome: bot.kickoff, timedRows }}
-                                workerChip={<NativeChatWorkerChipSlot />}
-                              />
-                            )}
-                          </NativeChatWorkerApprovalTimeline>
-                        </NativeChatHostSetupContext.Provider>
-                      </NativeChatOrcaStopContext.Provider>
-                    </NativeChatRowActionsProvider>
+                      {(timedRows) => (
+                        <NativeChatSubagentTranscripts
+                          find={surface.find}
+                          // A rewind or a /clear replaces the conversation; switching chats reuses the list.
+                          key={transcriptResetCount}
+                          paneKey={paneKey}
+                          ref={submits.messageListRef}
+                          session={session}
+                          journalItems={controller.journalItems}
+                          journalSubmissions={controller.submissions}
+                          journalLatestTurn={controller.latestTurn}
+                          journalHostWork={controller.hostWork}
+                          subagentRoster={controller.subagentRoster}
+                          railOutline={controller.railOutline}
+                          isVisible={props.isVisible}
+                          isWorking={controller.isWorking}
+                          expandSignal={false}
+                          workingStartedAt={controller.workingStartedAt}
+                          settledTurns={controller.settledTurns}
+                          awaitingInput={prompt === null ? null : 'shown'}
+                          turnActivity={controller.turnActivity}
+                          stopping={bot.stopControls.stopping}
+                          structuredAttachments
+                          runtimeContext={imageRuntimeContext}
+                          deliveryNotices={deliveryNotices}
+                          {...{ turnBot, botHome: bot.kickoff, timedRows }}
+                          workerChip={<NativeChatWorkerChipSlot />}
+                        />
+                      )}
+                    </NativeChatStructuredTranscriptActions>
                   )}
                 </NativeChatContextClearFade>
               </NativeChatWorkerChipHost>

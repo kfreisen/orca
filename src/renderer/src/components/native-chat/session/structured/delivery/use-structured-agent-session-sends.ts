@@ -143,6 +143,12 @@ export function useStructuredAgentSessionSends(args: {
           : {}),
         ...wire,
         ...captured,
+        ...(request?.planDecisionMode && captured.selection !== undefined
+          ? { selection: { ...captured.selection, interactionMode: request.planDecisionMode } }
+          : {}),
+        ...(request?.planDecisionMode && captured.options !== undefined
+          ? { options: { ...captured.options, interactionMode: request.planDecisionMode } }
+          : {}),
         ...(takesSkills && request?.skills?.length ? { skills: request.skills } : {}),
         ...(stopping ? { sentWhileStopping: true as const } : {})
       })
